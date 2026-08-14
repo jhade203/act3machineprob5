@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Array Sort</title>
+</head>
+<body>
+
+  <h2>Manual Array Sort (Bubble Sort)</h2>
+  <button onclick="sortArray()">Sort Array</button>
+  
+  <pre id="output"></pre>
+
+  <script>
+    const numbers = [12, 45, 67, 23, 89, 34, 90, 15];
+
+    function sortArray() {
+      const output = document.getElementById("output");
+      
+     
+      const original = [...numbers];
+      const sorted = [...numbers];
+
+      
+      for (let i = 0; i < sorted.length - 1; i++) {
+        for (let j = 0; j < sorted.length - 1 - i; j++) {
+          if (sorted[j] > sorted[j + 1]) {
+            
+            let temp = sorted[j];
+            sorted[j] = sorted[j + 1];
+            sorted[j + 1] = temp;
+          }
+        }
+      }
+
+      
+      let result = `Original Array: [${original.join(", ")}]\n`;
+      result += `Sorted Array:   [${sorted.join(", ")}]\n\n`;
+      
+      result += "Index and Values:\n";
+      result += "--------------------------\n";
+      for (let i = 0; i < sorted.length; i++) {
+        result += `Index ${i}  |  Before: ${original[i]}  |  After: ${sorted[i]}\n`;
+      }
+
+      output.textContent = result;
+      console.log(result);
+    }
+  </script>
+
+</body>
+</html>
